@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>教學研究室</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eef3f8;
+    --bg-dot:#d7e2ee;
+    --ink:#16233a;
+    --muted:#5a6b84;
+    --card:#ffffff;
+    --line:#dbe4ef;
+    --radar:#0e7c86;
+    --radar-soft:#e0f2f2;
+    --radar-deep:#0a5a62;
+    --teach:#e4572e;
+    --teach-soft:#fdeee7;
+    --teach-deep:#b93f1c;
+    --sun:#f2b705;
+    --shadow:0 18px 40px rgba(22,35,58,.12);
+    --shadow-hover:0 26px 52px rgba(22,35,58,.18);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d1522;
+      --bg-dot:#1b2940;
+      --ink:#edf3fb;
+      --muted:#a7b7cc;
+      --card:#16233a;
+      --line:#2a3c5c;
+      --radar:#3ec6cf;
+      --radar-soft:#12333a;
+      --radar-deep:#7fdee6;
+      --teach:#ff8a5c;
+      --teach-soft:#3a2118;
+      --teach-deep:#ffb08f;
+      --sun:#f2b705;
+      --shadow:0 18px 40px rgba(0,0,0,.45);
+      --shadow-hover:0 26px 52px rgba(0,0,0,.55);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+    background:
+      radial-gradient(var(--bg-dot) 1.6px, transparent 1.7px) 0 0/26px 26px,
+      var(--bg);
+    color:var(--ink);
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  main{max-width:1080px;margin:0 auto;padding:28px 20px 44px}
+
+  /* ---------- intro ---------- */
+  .intro{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+  .intro h1{
+    font-family:"Noto Serif TC",serif;
+    font-size:clamp(30px,6vw,48px);
+    line-height:1.15;margin:0;font-weight:900;letter-spacing:.01em;
+  }
+  .intro h1 .hl{color:var(--radar);box-shadow:inset 0 -0.32em 0 var(--sun)}
+  @media (prefers-color-scheme: dark){ .intro h1 .hl{box-shadow:inset 0 -0.32em 0 rgba(242,183,5,.35)} }
+  .intro p{margin:10px 0 0;color:var(--muted);font-size:16px;line-height:1.65;max-width:34em}
+  .intro .badge{
+    flex:none;display:flex;align-items:center;gap:10px;
+    background:var(--card);border:1.5px solid var(--line);border-radius:999px;
+    padding:9px 16px 9px 12px;font-weight:700;font-size:14px;box-shadow:var(--shadow);
+  }
+  .badge .dots{display:flex}
+  .badge .dots i{width:14px;height:14px;border-radius:50%;display:block;border:2.5px solid var(--card)}
+  .badge .dots i:first-child{background:var(--radar)}
+  .badge .dots i:last-child{background:var(--teach);margin-left:-6px}
+
+  /* ---------- cards ---------- */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  @media (max-width:760px){ .grid{grid-template-columns:1fr;gap:18px} main{padding:22px 16px 36px} }
+
+  .card{
+    position:relative;background:var(--card);border:1.5px solid var(--line);
+    border-radius:26px;overflow:hidden;box-shadow:var(--shadow);
+    display:flex;flex-direction:column;
+    transition:transform .22s ease, box-shadow .22s ease;
+  }
+  .card:hover{transform:translateY(-5px);box-shadow:var(--shadow-hover)}
+  @media (prefers-reduced-motion: reduce){ .card{transition:none} .card:hover{transform:none} }
+
+  .art{height:190px;position:relative;overflow:hidden;flex:none}
+  @media (max-width:760px){ .art{height:158px} }
+  .art svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .art .no{
+    position:absolute;top:14px;left:16px;z-index:2;
+    font-family:"Noto Serif TC",serif;font-weight:900;font-size:15px;letter-spacing:.14em;
+    background:var(--card);color:var(--ink);border-radius:999px;padding:5px 13px;
+    box-shadow:0 6px 16px rgba(22,35,58,.18);
+  }
+
+  .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:12px;flex:1}
+  .body h2{margin:0;font-size:25px;font-weight:900;line-height:1.3}
+  .body .desc{margin:0;color:var(--muted);font-size:15.5px;line-height:1.7}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 0;padding:0;list-style:none}
+  .chips li{
+    font-size:13.5px;font-weight:700;border-radius:999px;padding:6px 13px;line-height:1.35;
+  }
+  .card.radar .chips li{background:var(--radar-soft);color:var(--radar-deep)}
+  .card.teach .chips li{background:var(--teach-soft);color:var(--teach-deep)}
+
+  .points{margin:2px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+  .points li{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.6}
+  .points svg{flex:none;margin-top:3px}
+
+  .cta{
+    margin-top:auto;padding-top:8px;
+  }
+  .cta a{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    min-height:56px;border-radius:16px;text-decoration:none;
+    font-size:17px;font-weight:900;color:#fff;letter-spacing:.02em;
+    transition:filter .18s ease, transform .18s ease;
+  }
+  .cta a::after{content:"";position:absolute;inset:0;border-radius:26px}
+  .cta a:hover{filter:brightness(1.08)}
+  .cta a:active{transform:scale(.985)}
+  .cta a:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+  .card.radar .cta a{background:var(--radar)}
+  .card.teach .cta a{background:var(--teach)}
+  @media (prefers-color-scheme: dark){
+    .card.radar .cta a{background:#0e7c86}
+    .card.teach .cta a{background:#c74a24}
+  }
+  .cta a svg{transition:transform .18s ease}
+  .cta a:hover svg{transform:translateX(4px)}
+  @media (prefers-reduced-motion: reduce){ .cta a,.cta a svg{transition:none} }
+
+  footer{
+    margin-top:26px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+    color:var(--muted);font-size:14px;line-height:1.6;
+  }
+  footer .rule{flex:1;min-width:40px;height:1.5px;background:var(--line);border-radius:2px}
+</style>
+</head>
+<body>
+<main>
+  <section class="intro">
+    <div>
+      <h1>研究情報 × 互動教學<br>都在<span class="hl">教學研究室</span></h1>
+      <p>追截止日、進課堂——點任一張卡片，就開啟對應的工具。</p>
+    </div>
+    <div class="badge" aria-label="共兩個工具">
+      <span class="dots" aria-hidden="true"><i></i><i></i></span>
+      2 個工具 · 一個入口
+    </div>
+  </section>
+
+  <section class="grid" aria-label="工具入口">
+
+    <!-- 設計研究情報站 -->
+    <article class="card radar">
+      <div class="art" aria-hidden="true">
+        <span class="no">01 · 情報</span>
+        <svg viewBox="0 0 520 190" preserveAspectRatio="xMidYMid slice" role="img" aria-label="">
+          <rect width="520" height="190" fill="#0e7c86"/>
+          <g fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="1.6">
+            <circle cx="150" cy="150" r="46"/><circle cx="150" cy="150" r="86"/>
+            <circle cx="150" cy="150" r="126"/><circle cx="150" cy="150" r="166"/>
+            <line x1="150" y1="150" x2="316" y2="30"/>
+          </g>
+          <path d="M150 150 L316 30 A206 206 0 0 1 356 150 Z" fill="#f2b705" fill-opacity=".38"/>
+          <circle cx="150" cy="150" r="7" fill="#ffffff"/>
+          <g>
+            <circle cx="238" cy="86" r="9" fill="#f2b705"/><circle cx="238" cy="86" r="16" fill="none" stroke="#f2b705" stroke-opacity=".6" stroke-width="2.5"/>
+            <circle cx="104" cy="64" r="6" fill="#ffffff"/>
+            <circle cx="196" cy="132" r="5" fill="#ffffff" fill-opacity=".85"/>
+          </g>
+          <!-- calendar -->
+          <g transform="translate(356 34)">
+            <rect x="0" y="10" width="118" height="108" rx="14" fill="#ffffff"/>
+            <path d="M0 24 a14 14 0 0 1 14-14 h90 a14 14 0 0 1 14 14 v20 H0 Z" fill="#0a5a62"/>
+            <rect x="22" y="0" width="9" height="24" rx="4.5" fill="#f2b705"/>
+            <rect x="87" y="0" width="9" height="24" rx="4.5" fill="#f2b705"/>
+            <g fill="#cfe3e6">
+              <circle cx="24" cy="62" r="6"/><circle cx="48" cy="62" r="6"/><circle cx="72" cy="62" r="6"/>
+              <circle cx="24" cy="86" r="6"/><circle cx="72" cy="86" r="6"/><circle cx="96" cy="86" r="6"/>
+              <circle cx="24" cy="106" r="6"/><circle cx="48" cy="106" r="6"/>
+            </g>
+            <circle cx="96" cy="62" r="10" fill="#e4572e"/>
+            <path d="M91.5 62.5 l3.2 3.2 6-6.4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="48" cy="86" r="10" fill="none" stroke="#f2b705" stroke-width="3.5"/>
+          </g>
+        </svg>
+      </div>
+      <div class="body">
+        <h2>設計研究情報站</h2>
+        <p class="desc">研討會、期刊、競賽與計畫的截止日情報，自動分類、依日期排序，最近截止即時倒數。</p>
+        <ul class="chips" aria-label="分類標籤">
+          <li>總項目</li><li>期刊</li><li>研討會</li><li>競賽</li><li>計畫・補助</li>
+        </ul>
+        <ul class="points">
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="13" r="8" stroke="var(--radar)" stroke-width="2.4"/><path d="M12 9v4l3 2M9 2.5h6" stroke="var(--radar)" stroke-width="2.4" stroke-linecap="round"/></svg>
+            <span>最近截止倒數，一眼看還剩幾天</span>
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h13" stroke="var(--radar)" stroke-width="2.4" stroke-linecap="round"/><circle cx="19" cy="17" r="3.2" fill="var(--sun)"/></svg>
+            <span>點分類標籤，只看想追的那一類</span>
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="var(--radar)" stroke-width="2.4"/><path d="M16 16l4.5 4.5" stroke="var(--radar)" stroke-width="2.4" stroke-linecap="round"/></svg>
+            <span>可搜尋、收藏，也能自己新增情報</span>
+          </li>
+        </ul>
+        <div class="cta">
+          <a href="/space/she-ji-yan-jiu-qing-bao-zhan" target="_top" title="設計研究情報站需在 Muse 內開啟">
+            開啟情報站（需在 Muse 內開啟）
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 電腦多媒體互動教學 -->
+    <article class="card teach">
+      <div class="art" aria-hidden="true">
+        <span class="no">02 · 教學</span>
+        <svg viewBox="0 0 520 190" preserveAspectRatio="xMidYMid slice" role="img" aria-label="">
+          <rect width="520" height="190" fill="#e4572e"/>
+          <g fill="#ffffff" fill-opacity=".16">
+            <circle cx="468" cy="18" r="66"/><circle cx="52" cy="182" r="52"/><circle cx="330" cy="196" r="40"/>
+          </g>
+          <!-- screen -->
+          <g transform="translate(88 26)">
+            <rect x="0" y="0" width="252" height="122" rx="16" fill="#16233a"/>
+            <rect x="10" y="10" width="232" height="102" rx="10" fill="#fff7f0"/>
+            <!-- image route -->
+            <g transform="translate(26 26)">
+              <rect width="58" height="58" rx="10" fill="#fde3d4"/>
+              <circle cx="17" cy="17" r="7" fill="#f2b705"/>
+              <path d="M4 54 L22 32 L34 44 L43 34 L54 54 Z" fill="#e4572e"/>
+            </g>
+            <!-- video route -->
+            <g transform="translate(97 26)">
+              <rect width="58" height="58" rx="10" fill="#16233a"/>
+              <path d="M23 17 L44 29 L23 41 Z" fill="#ffffff"/>
+              <circle cx="29" cy="29" r="25" fill="none" stroke="#f2b705" stroke-width="3"/>
+            </g>
+            <!-- game route -->
+            <g transform="translate(168 26)">
+              <rect width="58" height="58" rx="10" fill="#0e7c86"/>
+              <path d="M29 8 l4.6 12.2 13 .6 -10.2 8.2 3.4 12.6 L29 34.4 18.2 41.6 21.6 29 11.4 20.8l13-.6Z" fill="#f2b705"/>
+            </g>
+            <rect x="26" y="94" width="58" height="7" rx="3.5" fill="#f3c9b4"/>
+            <rect x="97" y="94" width="58" height="7" rx="3.5" fill="#f3c9b4"/>
+            <rect x="168" y="94" width="58" height="7" rx="3.5" fill="#f3c9b4"/>
+            <rect x="104" y="122" width="44" height="10" fill="#16233a"/>
+            <rect x="76" y="132" width="100" height="8" rx="4" fill="#16233a"/>
+          </g>
+          <!-- floating blocks -->
+          <g>
+            <rect x="382" y="44" width="74" height="34" rx="10" fill="#f2b705" transform="rotate(-7 419 61)"/>
+            <circle cx="404" cy="61" r="6" fill="#16233a"/>
+            <rect x="420" y="55" width="24" height="7" rx="3.5" fill="#16233a" fill-opacity=".55" transform="rotate(-7 432 58)"/>
+            <rect x="396" y="96" width="64" height="34" rx="10" fill="#ffffff" transform="rotate(6 428 113)"/>
+            <path d="M414 106 l12 7 -12 7Z" fill="#e4572e"/>
+            <rect x="434" y="109" width="18" height="7" rx="3.5" fill="#16233a" fill-opacity=".35"/>
+            <circle cx="64" cy="52" r="9" fill="#f2b705"/>
+            <circle cx="40" cy="104" r="6" fill="#ffffff"/>
+          </g>
+        </svg>
+      </div>
+      <div class="body">
+        <h2>電腦多媒體互動教學</h2>
+        <p class="desc">三條學習路線、每條五個引導步驟，由球球一步步帶著做，從想法到完成作品。</p>
+        <ul class="chips" aria-label="學習路線">
+          <li>AI 生成圖片</li><li>AI 生成影片</li><li>AI 程式小遊戲</li>
+        </ul>
+        <ul class="points">
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" stroke="var(--teach)" stroke-width="2.4"/><circle cx="8.5" cy="10" r="1.8" fill="var(--sun)"/><path d="M4 17l5-5 4 4 3-3 4 4" stroke="var(--teach)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>提示詞積木組裝器，拼出想要的畫面</span>
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" stroke="var(--teach)" stroke-width="2.4"/><path d="M10 9.5l5 2.5-5 2.5Z" fill="var(--teach)"/></svg>
+            <span>三幕分鏡運鏡預覽，先看再生成影片</span>
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l2.2 5.6L20 9.4l-4.4 3.9 1.3 5.9L12 16l-4.9 3.2 1.3-5.9L4 9.4l5.8-.8Z" stroke="var(--teach)" stroke-width="2.2" stroke-linejoin="round"/></svg>
+            <span>接星星小遊戲可試玩調參，附發表檢查清單</span>
+          </li>
+        </ul>
+        <div class="cta">
+          <a href="https://muse.ai/s/dian-nao-duo-mei-ti-hu-dong-jiao-xue-xqxo76xhxmx0xoxdxxxu/53TQLn4vSX0E65An8zv9h-MDYvbT7KRhn7loiAMBYtg" target="_blank" rel="noopener">
+            進入互動教學
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <footer>
+    <span>教學研究室</span>
+    <span class="rule" aria-hidden="true"></span>
+    <span>情報追蹤與課堂實作，同一個入口</span>
+  </footer>
+</main>
+</body>
+</html>
